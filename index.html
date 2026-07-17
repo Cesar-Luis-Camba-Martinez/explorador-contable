@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso: Las Camisetas de Augusto - Dashboard Contable Completo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9;
+            color: #1c1917;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            border-color: #d6d3d1;
+            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-btn.active {
+            background-color: #44403c;
+            color: #f5f5f4;
+        }
+
+        /* Estilo para simular una balanza de platillos */
+        .balance-beam {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-stone-800">Augusto<span class="text-amber-600 font-light">Contable</span></span>
+                    <span class="ml-3 px-2 py-0.5 text-xs font-semibold bg-amber-100 text-amber-800 rounded-full">Actividad #1</span>
+                </div>
+                <div class="hidden lg:flex space-x-2">
+                    <button onclick="showSection('resumen')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:text-stone-600 active transition-all">Resumen & Verificación</button>
+                    <button onclick="showSection('interactivo')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:text-stone-600 transition-all">Simulador de Ecuación</button>
+                    <button onclick="showSection('tabla')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:text-stone-600 transition-all">Tabla de Seguimiento</button>
+                    <button onclick="showSection('analisis')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:text-stone-600 transition-all">Costos, Precios e Inventario</button>
+                </div>
+                <div class="lg:hidden">
+                    <select onchange="showSection(this.value)" class="bg-stone-100 border border-stone-300 text-stone-700 py-1.5 px-3 rounded-lg text-sm focus:outline-none">
+                        <option value="resumen">Resumen & Verificación</option>
+                        <option value="interactivo">Simulador de Ecuación</option>
+                        <option value="tabla">Tabla de Seguimiento</option>
+                        <option value="analisis">Costos, Precios e Inventario</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+        
+        <!-- SECCIÓN 1: RESUMEN GENERAL & VERIFICACIÓN -->
+        <section id="section-resumen" class="space-y-8">
+            <div class="max-w-3xl">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Reporte Ejecutivo</span>
+                <h1 class="text-3xl font-extrabold text-stone-900 mt-1 mb-3">Estado Financiero al Cierre del Mes 1</h1>
+                <p class="text-base text-stone-600 leading-relaxed">
+                    Este panel interactivo resume los resultados del negocio de camisetas personalizadas de Augusto. Al separar estrictamente su patrimonio personal de los recursos de la empresa (<strong>Principio de Entidad</strong>), logramos estructurar su primera ecuación contable de balance.
+                </p>
+            </div>
+
+            <!-- Métricas Principales -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="metric-card p-6 rounded-2xl bg-white shadow-sm border-l-4 border-l-emerald-500">
+                    <p class="text-xs font-bold text-stone-400 uppercase tracking-widest">Total Activos (Recursos)</p>
+                    <h2 class="text-3xl font-bold text-stone-800 mt-1">$2,650.00</h2>
+                    <p class="text-xs text-stone-500 mt-3 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block mr-2"></span>
+                        Banco + Maquinaria + Inventarios
+                    </p>
+                </div>
+                <div class="metric-card p-6 rounded-2xl bg-white shadow-sm border-l-4 border-l-amber-500">
+                    <p class="text-xs font-bold text-stone-400 uppercase tracking-widest">Total Pasivos (Deudas)</p>
+                    <h2 class="text-3xl font-bold text-stone-800 mt-1">$500.00</h2>
+                    <p class="text-xs text-stone-500 mt-3 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 inline-block mr-2"></span>
+                        Cuentas por Pagar (Proveedores)
+                    </p>
+                </div>
+                <div class="metric-card p-6 rounded-2xl bg-white shadow-sm border-l-4 border-l-stone-700">
+                    <p class="text-xs font-bold text-stone-400 uppercase tracking-widest">Patrimonio Neto (Capital + Utilidad)</p>
+                    <h2 class="text-3xl font-bold text-stone-800 mt-1">$2,150.00</h2>
+                    <p class="text-xs text-stone-500 mt-3 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-stone-700 inline-block mr-2"></span>
+                        Aporte Inicial + Utilidad del Periodo
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bloque de Verificación Contable Visual -->
+            <div class="bg-white border border-stone-200 rounded-2xl p-6 lg:p-8 shadow-sm">
+                <div class="max-w-2xl mx-auto text-center mb-8">
+                    <h3 class="text-xl font-bold text-stone-800">Verificación de la Ecuación Contable</h3>
+                    <p class="text-sm text-stone-500 mt-1">La igualdad de partida doble se cumple con exactitud matemática al cierre del primer mes.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <!-- Platillo Izquierdo: Activos -->
+                    <div class="bg-emerald-50/50 p-6 rounded-xl border border-emerald-100 text-center">
+                        <span class="text-emerald-700 text-xs font-bold uppercase tracking-wider">Lado Izquierdo</span>
+                        <h4 class="text-lg font-bold text-emerald-900 mt-1">ACTIVOS</h4>
+                        <div class="text-4xl font-extrabold text-emerald-600 my-4">$2,650.00</div>
+                        <div class="space-y-1 text-xs text-stone-600 text-left bg-white p-3 rounded-lg border border-emerald-100">
+                            <div class="flex justify-between"><span>Efectivo en Banco:</span> <span class="font-bold">$1,500.00</span></div>
+                            <div class="flex justify-between"><span>Maquinaria:</span> <span class="font-bold">$800.00</span></div>
+                            <div class="flex justify-between"><span>Inventario (70 cam.):</span> <span class="font-bold">$350.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico Balanza Interactiva -->
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="relative w-full max-w-[200px] flex flex-col items-center">
+                            <!-- Barra de Balanza -->
+                            <div class="w-full h-3 bg-stone-400 rounded-full balance-beam transform origin-center flex justify-between px-2 items-center">
+                                <div class="w-4 h-4 rounded-full bg-emerald-600 -mt-1 shadow"></div>
+                                <div class="w-4 h-4 rounded-full bg-amber-600 -mt-1 shadow"></div>
+                            </div>
+                            <!-- Base de Balanza -->
+                            <div class="w-10 h-24 bg-stone-300 relative -mt-1 flex justify-center items-end">
+                                <div class="w-24 h-4 bg-stone-400 rounded-t-lg"></div>
+                            </div>
+                            <span class="mt-4 px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">¡Balanza Equilibrada!</span>
+                        </div>
+                        <div class="text-center mt-4">
+                            <div class="text-lg font-bold text-stone-800">
+                                $2,650 = $500 + $2,150
+                            </div>
+                            <p class="text-xs text-stone-400 mt-1">Activo = Pasivo + Patrimonio</p>
+                        </div>
+                    </div>
+
+                    <!-- Platillo Derecho: Pasivos + Patrimonio -->
+                    <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-100 text-center">
+                        <span class="text-amber-700 text-xs font-bold uppercase tracking-wider">Lado Derecho</span>
+                        <h4 class="text-lg font-bold text-amber-900 mt-1">PASIVO + PATRIMONIO</h4>
+                        <div class="text-4xl font-extrabold text-amber-600 my-4">$2,650.00</div>
+                        <div class="space-y-1 text-xs text-stone-600 text-left bg-white p-3 rounded-lg border border-amber-100">
+                            <div class="flex justify-between"><span>Cuentas por Pagar:</span> <span class="font-bold">$500.00</span></div>
+                            <div class="flex justify-between"><span>Capital Inicial:</span> <span class="font-bold">$2,000.00</span></div>
+                            <div class="flex justify-between"><span>Utilidad Obtenida:</span> <span class="font-bold">$150.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos de Composición -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200">
+                    <h3 class="text-lg font-bold mb-4 text-stone-800">Distribución de Activos Reales</h3>
+                    <div class="chart-container">
+                        <canvas id="chartActivos"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-stone-800 mb-2">Estructura del Financiamiento</h3>
+                        <p class="text-sm text-stone-500 leading-relaxed mb-4">
+                            Toda empresa obtiene sus activos a través de dos fuentes de financiamiento: financiamiento externo (deudas o Pasivo) o recursos internos (Capital y Utilidades del Patrimonio).
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-stone-600 mb-1">
+                                <span>FINANCIAMIENTO EXTERNO (PASIVO)</span>
+                                <span>18.87%</span>
+                            </div>
+                            <div class="w-full bg-stone-150 h-3 rounded-full overflow-hidden">
+                                <div class="bg-amber-500 h-full rounded-full" style="width: 18.87%"></div>
+                            </div>
+                            <p class="text-[11px] text-stone-400 mt-1">Obligaciones contractuales de pago con el proveedor de camisetas.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-stone-600 mb-1">
+                                <span>FINANCIAMIENTO PROPIO (PATRIMONIO)</span>
+                                <span>81.13%</span>
+                            </div>
+                            <div class="w-full bg-stone-150 h-3 rounded-full overflow-hidden">
+                                <div class="bg-stone-800 h-full rounded-full" style="width: 81.13%"></div>
+                            </div>
+                            <p class="text-[11px] text-stone-400 mt-1">El valor neto perteneciente a Augusto como único inversionista.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: SIMULADOR INTERACTIVO PASO A PASO -->
+        <section id="section-interactivo" class="hidden space-y-8">
+            <div class="max-w-3xl">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Simulación Interactiva</span>
+                <h2 class="text-3xl font-extrabold text-stone-900 mt-1 mb-3">La Ecuación Contable en Movimiento</h2>
+                <p class="text-base text-stone-600">
+                    Avanza o retrocede en la línea de tiempo de operaciones de Augusto. Analiza cómo cada evento comercial modifica instantáneamente la balanza del negocio.
+                </p>
+            </div>
+
+            <div class="bg-stone-900 text-white p-6 lg:p-8 rounded-2xl shadow-lg border border-stone-800">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                    <div>
+                        <span id="step-number" class="text-amber-500 text-xs font-bold uppercase tracking-widest bg-amber-950/40 px-2.5 py-1 rounded border border-amber-800/55">Paso 0 de 4</span>
+                        <h3 id="step-title" class="text-2xl font-bold mt-2">Estado Inicial</h3>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="prevStep()" class="px-4 py-2 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-lg text-sm font-semibold border border-stone-700 transition-colors">
+                            ← Anterior
+                        </button>
+                        <button onclick="nextStep()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-stone-950 rounded-lg text-sm font-bold shadow transition-colors">
+                            Siguiente →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-center border-t border-stone-800 pt-8 items-center">
+                    <div class="p-4 bg-stone-800/40 rounded-xl border border-stone-800">
+                        <p class="text-stone-400 text-[11px] mb-1 font-bold uppercase tracking-wider">Activos Totales</p>
+                        <p id="sim-activos" class="text-3xl lg:text-4xl font-extrabold text-emerald-400">$0</p>
+                    </div>
+                    <div class="flex items-center justify-center text-2xl text-stone-600 font-bold">
+                        =
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-stone-800/40 rounded-xl border border-stone-800">
+                            <p class="text-stone-400 text-[11px] mb-1 font-bold uppercase tracking-wider">Pasivos</p>
+                            <p id="sim-pasivos" class="text-2xl lg:text-3xl font-extrabold text-amber-500">$0</p>
+                        </div>
+                        <div class="p-4 bg-stone-800/40 rounded-xl border border-stone-800">
+                            <p class="text-stone-400 text-[11px] mb-1 font-bold uppercase tracking-wider">Patrimonio</p>
+                            <p id="sim-patrimonio" class="text-2xl lg:text-3xl font-extrabold text-stone-300">$0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="step-description" class="mt-8 p-4 bg-amber-500/10 rounded-xl border border-amber-500/20 text-stone-200 text-sm leading-relaxed">
+                    El negocio aún no ha iniciado operaciones. Todas las cuentas están en cero.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="p-6 bg-white border border-stone-200 rounded-xl shadow-sm">
+                    <h4 class="font-bold mb-4 text-stone-800 flex items-center">
+                        <span class="w-2.5 h-2.5 rounded-full bg-stone-800 inline-block mr-2"></span>
+                        Estado Detallado de Cuentas (Libro Mayor)
+                    </h4>
+                    <ul id="sim-details" class="space-y-2 text-sm text-stone-600">
+                        <!-- JS Dynamically populated -->
+                    </ul>
+                </div>
+                <div class="p-6 bg-stone-50 border border-stone-200 rounded-xl">
+                    <h4 class="font-bold mb-4 text-stone-800 flex items-center">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block mr-2"></span>
+                        Análisis Técnico e Impacto Contable
+                    </h4>
+                    <p id="sim-analysis" class="text-sm text-stone-700 leading-relaxed font-light">
+                        Esperando inicio de simulación...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: TABLA DE SEGUIMIENTO COMPLETA -->
+        <section id="section-tabla" class="hidden space-y-8">
+            <div class="max-w-3xl">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Estructura Detallada</span>
+                <h2 class="text-3xl font-extrabold text-stone-900 mt-1 mb-3">Tabla de Registro en la Ecuación Contable</h2>
+                <p class="text-base text-stone-600">
+                    Esta hoja muestra el historial completo de transacciones en un formato de doble columna horizontal. Observa cómo cada movimiento altera cuentas individuales y cómo se preserva la igualdad final.
+                </p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-left text-xs lg:text-sm">
+                        <thead>
+                            <tr class="bg-stone-100 text-stone-700 border-b border-stone-200 font-bold">
+                                <th class="px-4 py-4 w-1/5">Transacción / Evento</th>
+                                <th class="px-3 py-4 text-emerald-700 text-center bg-emerald-50/40">Banco (Activo)</th>
+                                <th class="px-3 py-4 text-emerald-700 text-center bg-emerald-50/40">Maquinaria (Activo)</th>
+                                <th class="px-3 py-4 text-emerald-700 text-center bg-emerald-50/40">Inventario (Activo)</th>
+                                <th class="px-3 py-4 text-amber-700 text-center bg-amber-50/40">Cuentas por Pagar (Pasivo)</th>
+                                <th class="px-3 py-4 text-stone-800 text-center bg-stone-50">Capital (Patrimonio)</th>
+                                <th class="px-3 py-4 text-stone-800 text-center bg-stone-50">Utilidad (Patrimonio)</th>
+                                <th class="px-4 py-4 text-stone-900 text-right font-extrabold border-l border-stone-200">Activo Total</th>
+                                <th class="px-4 py-4 text-stone-900 text-right font-extrabold">Pasivo + Patr.</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-150 text-stone-600">
+                            <tr>
+                                <td class="px-4 py-3.5 font-medium text-stone-500">Saldo Inicial</td>
+                                <td class="px-3 py-3.5 text-center bg-emerald-50/10">$0.00</td>
+                                <td class="px-3 py-3.5 text-center bg-emerald-50/10">$0.00</td>
+                                <td class="px-3 py-3.5 text-center bg-emerald-50/10">$0.00</td>
+                                <td class="px-3 py-3.5 text-center bg-amber-50/10">$0.00</td>
+                                <td class="px-3 py-3.5 text-center bg-stone-50/10">$0.00</td>
+                                <td class="px-3 py-3.5 text-center bg-stone-50/10">$0.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold border-l border-stone-150">$0.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3.5">
+                                    <div class="font-bold text-stone-800">1. Aporte Inicial</div>
+                                    <div class="text-[10px] text-stone-400">Transferencia de cuenta personal</div>
+                                </td>
+                                <td class="px-3 py-3.5 text-center text-emerald-600 font-semibold bg-emerald-50/10">+$2,000.00</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-amber-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-800 font-semibold bg-stone-50/10">+$2,000.00</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-stone-50/10">—</td>
+                                <td class="px-4 py-3.5 text-right font-semibold border-l border-stone-150">$2,000.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold">$2,000.00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3.5">
+                                    <div class="font-bold text-stone-800">2. Compra Maquinaria</div>
+                                    <div class="text-[10px] text-stone-400">Adquisición estampadora al contado</div>
+                                </td>
+                                <td class="px-3 py-3.5 text-center text-rose-600 font-semibold bg-emerald-50/10">-$800.00</td>
+                                <td class="px-3 py-3.5 text-center text-emerald-600 font-semibold bg-emerald-50/10">+$800.00</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-amber-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-stone-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-stone-50/10">—</td>
+                                <td class="px-4 py-3.5 text-right font-semibold border-l border-stone-150">$2,000.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold">$2,000.00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3.5">
+                                    <div class="font-bold text-stone-800">3. Compra Inventario</div>
+                                    <div class="text-[10px] text-stone-400">100 camisetas blancas a crédito</div>
+                                </td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-emerald-600 font-semibold bg-emerald-50/10">+$500.00</td>
+                                <td class="px-3 py-3.5 text-center text-amber-600 font-semibold bg-amber-50/10">+$500.00</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-stone-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-stone-50/10">—</td>
+                                <td class="px-4 py-3.5 text-right font-semibold border-l border-stone-150">$2,500.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold">$2,500.00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3.5">
+                                    <div class="font-bold text-stone-800">4a. Venta (Ingreso)</div>
+                                    <div class="text-[10px] text-stone-400">Venta en efectivo de 30 camisetas</div>
+                                </td>
+                                <td class="px-3 py-3.5 text-center text-emerald-600 font-semibold bg-emerald-50/10">+$300.00</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-amber-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-stone-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-emerald-600 font-semibold bg-stone-50/10">+$300.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold border-l border-stone-150">$2,800.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold">$2,800.00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3.5">
+                                    <div class="font-bold text-stone-800">4b. Costo de Ventas</div>
+                                    <div class="text-[10px] text-stone-400">Salida de almacén (30 * $5.00)</div>
+                                </td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-emerald-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-rose-600 font-semibold bg-emerald-50/10">-$150.00</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-amber-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-stone-300 bg-stone-50/10">—</td>
+                                <td class="px-3 py-3.5 text-center text-rose-600 font-semibold bg-stone-50/10">-$150.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold border-l border-stone-150">$2,650.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold">$2,650.00</td>
+                            </tr>
+                            <tr class="bg-stone-50 font-bold text-stone-900 border-t-2 border-stone-300">
+                                <td class="px-4 py-4 uppercase tracking-wider">Saldos Finales</td>
+                                <td class="px-3 py-4 text-center bg-emerald-50/20 text-emerald-700">$1,500.00</td>
+                                <td class="px-3 py-4 text-center bg-emerald-50/20 text-emerald-700">$800.00</td>
+                                <td class="px-3 py-4 text-center bg-emerald-50/20 text-emerald-700">$350.00</td>
+                                <td class="px-3 py-4 text-center bg-amber-50/20 text-amber-700">$500.00</td>
+                                <td class="px-3 py-4 text-center bg-stone-100">$2,000.00</td>
+                                <td class="px-3 py-4 text-center bg-stone-100 text-emerald-700">$150.00</td>
+                                <td class="px-4 py-4 text-right text-emerald-800 text-base font-extrabold border-l border-stone-300">$2,650.00</td>
+                                <td class="px-4 py-4 text-right text-amber-800 text-base font-extrabold">$2,650.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 bg-stone-50 text-stone-500 text-xs border-t border-stone-200">
+                    * Nota: Observe que la columna <strong>"Utilidad"</strong> recoge el impacto neto de la venta ($300.00 ingresados menos $150.00 del costo de las camisetas entregadas), lo cual da una utilidad neta para el negocio de $150.00 que consolida el patrimonio final en $2,150.00.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: COSTOS, PRECIOS E INVENTARIO -->
+        <section id="section-analisis" class="hidden space-y-8">
+            <div class="max-w-3xl">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Cálculo de Margen de Utilidad</span>
+                <h2 class="text-3xl font-extrabold text-stone-900 mt-1 mb-3">Estructura de Precios y Rentabilidad</h2>
+                <p class="text-base text-stone-600">
+                    A continuación se detallan las fórmulas matemáticas del negocio para calcular el costo unitario de producción, el precio final de venta y la conciliación del inventario sobrante.
+                </p>
+            </div>
+
+            <!-- Fórmulas Matemáticas de Costo y Venta -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Tarjeta de Costo Unitario -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="text-lg font-bold text-stone-800 mb-4 flex items-center">
+                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs mr-2">C</span>
+                        Precio de Costo por Camiseta
+                    </h3>
+                    <p class="text-xs text-stone-500 mb-4 leading-relaxed">
+                        Costo por unidad de la compra realizada al proveedor a crédito (100 camisetas por un valor de $500).
+                    </p>
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-150 mb-4 font-mono text-center">
+                        <div class="text-stone-500 text-[11px] uppercase tracking-wider mb-2">FÓRMULA APLICADA</div>
+                        <div class="text-stone-700 font-medium">
+                            Costo Unitario = <span class="border-b border-stone-400 pb-0.5">Costo Total Compra</span>
+                            <br>
+                            <span class="block mt-1">Cantidad de Camisetas</span>
+                        </div>
+                        <div class="text-xl font-bold text-stone-800 mt-4">
+                            $500.00 / 100 = <span class="text-emerald-600">$5.00 c/u</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Precio de Venta Unitario -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="text-lg font-bold text-stone-800 mb-4 flex items-center">
+                        <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs mr-2">V</span>
+                        Precio de Venta por Camiseta
+                    </h3>
+                    <p class="text-xs text-stone-500 mb-4 leading-relaxed">
+                        Precio cobrado a los clientes finales en la transacción #4 por la venta de las 30 unidades.
+                    </p>
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-150 mb-4 font-mono text-center">
+                        <div class="text-stone-500 text-[11px] uppercase tracking-wider mb-2">FÓRMULA APLICADA</div>
+                        <div class="text-stone-700 font-medium">
+                            Precio de Venta Unitario = <span class="border-b border-stone-400 pb-0.5">Ingreso de la Venta</span>
+                            <br>
+                            <span class="block mt-1">Cantidad de Vendidas</span>
+                        </div>
+                        <div class="text-xl font-bold text-stone-800 mt-4">
+                            $300.00 / 30 = <span class="text-amber-600">$10.00 c/u</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Estructura del Margen de Ganancia -->
+                <div class="lg:col-span-1 bg-stone-900 text-white p-6 rounded-2xl flex flex-col justify-between shadow">
+                    <div>
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider block mb-1">Rentabilidad</span>
+                        <h4 class="text-4xl font-extrabold text-white">50% <span class="text-lg font-light text-stone-400">Margen</span></h4>
+                        <p class="text-xs text-stone-400 mt-2 leading-relaxed">Por cada camiseta que vende Augusto, el 50% del valor es utilidad bruta para amortizar el capital y reinvertir.</p>
+                    </div>
+                    <div class="space-y-3 border-t border-stone-800 pt-6 mt-6 text-xs font-mono">
+                        <div class="flex justify-between">
+                            <span class="text-stone-400">Precio de Venta</span>
+                            <span class="font-bold text-white">$10.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-stone-400">Costo de Producción</span>
+                            <span class="text-rose-400">- $5.00</span>
+                        </div>
+                        <div class="flex justify-between text-emerald-400 font-bold border-t border-stone-800 pt-2 text-sm">
+                            <span>Utilidad Unitaria</span>
+                            <span>$5.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Comparación Visual -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-stone-800 mb-2">Precio de Costo vs. Venta</h3>
+                        <p class="text-sm text-stone-500 mb-4">Esta gráfica representa el margen de ganancia por artículo vendido.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartMargen"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conciliación Física del Inventario de Camisetas -->
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                <div class="mb-4">
+                    <h3 class="text-lg font-bold text-stone-800">Conciliación Física e Inventario Final</h3>
+                    <p class="text-xs text-stone-500">Comprobación física de las camisetas remanentes y su correspondiente valor de costo en el balance.</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-left text-xs lg:text-sm">
+                        <thead class="bg-stone-50 text-stone-600 border-b border-stone-200">
+                            <tr>
+                                <th class="px-4 py-3 font-semibold">Concepto Operativo</th>
+                                <th class="px-4 py-3 font-semibold text-center">Unidades Físicas (Cant.)</th>
+                                <th class="px-4 py-3 font-semibold text-center">Costo de Adquisición (Unitario)</th>
+                                <th class="px-4 py-3 font-semibold text-right">Valorización del Inventario</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100 text-stone-600">
+                            <tr>
+                                <td class="px-4 py-3.5 font-medium text-stone-800">Camisetas compradas en blanco (Transacción 3)</td>
+                                <td class="px-4 py-3.5 text-center">100 unidades</td>
+                                <td class="px-4 py-3.5 text-center font-mono">$5.00</td>
+                                <td class="px-4 py-3.5 text-right font-semibold">$500.00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3.5 font-medium text-stone-800">Camisetas estampadas vendidas (Transacción 4)</td>
+                                <td class="px-4 py-3.5 text-center text-rose-600 font-semibold">-30 unidades</td>
+                                <td class="px-4 py-3.5 text-center font-mono">$5.00</td>
+                                <td class="px-4 py-3.5 text-right text-rose-600 font-semibold">($150.00)</td>
+                            </tr>
+                            <tr class="bg-stone-50 font-bold text-stone-900 border-t border-stone-200">
+                                <td class="px-4 py-4 uppercase text-xs tracking-wider">Inventario Disponible para Mes 2</td>
+                                <td class="px-4 py-4 text-center text-emerald-700 text-sm">70 unidades</td>
+                                <td class="px-4 py-4 text-center font-mono text-sm">$5.00</td>
+                                <td class="px-4 py-4 text-right text-emerald-800 text-sm">$350.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 bg-amber-50/50 rounded-xl border border-amber-100 text-amber-900 text-xs mt-4 leading-relaxed">
+                    <strong>Comprobación contable:</strong> El inventario que se declara en la balanza de activos de Augusto es de <strong>$350.00</strong>. Esto representa exactamente las 70 camisetas que todavía quedan guardadas físicamente en el taller de Augusto esperando ser estampadas y vendidas.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 border-t border-stone-200 py-8 bg-white">
+        <div class="max-w-7xl mx-auto px-4 text-center text-stone-500 text-xs space-y-2">
+            <p>© 2026 AugustoContable - Sistema Universitario de Simulación Financiera</p>
+            <p class="font-semibold text-stone-400">Verificación de Fórmula General: Activo ($2,650) = Pasivo ($500) + Patrimonio ($2,150)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de la Simulación Contable
+        let currentStep = 0;
+        const steps = [
+            {
+                title: "Estado Inicial",
+                description: "El negocio aún no ha iniciado operaciones. Todas las cuentas de activos, pasivos y patrimonio se encuentran en cero absoluto.",
+                activos: 0, pasivos: 0, patrimonio: 0,
+                analysis: "Antes de la primera operación, el negocio es solo un proyecto en papel. Al no haber aportaciones, deudas ni compras, la balanza se equilibra en $0.",
+                details: ["Banco: $0.00", "Maquinaria: $0.00", "Inventario: $0.00", "Cuentas por Pagar: $0.00", "Capital: $0.00", "Utilidad Acumulada: $0.00"]
+            },
+            {
+                title: "1. Aporte Inicial de Capital",
+                description: "Augusto transfiere formalmente $2,000 desde su cuenta bancaria personal hacia la nueva cuenta corriente exclusiva de la empresa.",
+                activos: 2000, pasivos: 0, patrimonio: 2000,
+                analysis: "Aquí se aplica el Principio de Entidad. El dinero de Augusto se desliga de su patrimonio personal. Contablemente, aumenta el Activo (en la cuenta corriente Banco) por $2,000, y de manera correlativa nace el Patrimonio bajo la cuenta de Capital Social por $2,000. La igualdad se mantiene ($2,000 = $2,000).",
+                details: ["Banco: $2,000.00", "Maquinaria: $0.00", "Inventario: $0.00", "Cuentas por Pagar: $0.00", "Capital Social: $2,000.00", "Utilidad: $0.00"]
+            },
+            {
+                title: "2. Compra de Maquinaria al Contado",
+                description: "Se adquiere una máquina estampadora por valor de $800 pagando directamente con la tarjeta de débito corporativa del negocio.",
+                activos: 2000, pasivos: 0, patrimonio: 2000,
+                analysis: "Este movimiento representa una permutación interna de activos. Sale dinero líquido de la cuenta de Banco (-$800) y entra un activo productivo en la cuenta de Maquinaria (+$800). Observe que el total de Activos no varía, se mantiene en $2,000, y el Patrimonio de Augusto sigue intacto porque no se ha generado ningún ingreso ni gasto.",
+                details: ["Banco: $1,200.00", "Maquinaria: $800.00", "Inventario: $0.00", "Cuentas por Pagar: $0.00", "Capital Social: $2,000.00", "Utilidad: $0.00"]
+            },
+            {
+                title: "3. Compra de Inventario a Crédito",
+                description: "Se compran 100 camisetas blancas básicas por un valor total de $500, comprometiéndose a saldar el importe al proveedor en un plazo de 30 días.",
+                activos: 2500, pasivos: 500, patrimonio: 2000,
+                analysis: "Aumenta el Activo (cuenta de Inventarios) por $500 debido a la entrada de mercadería. Sin embargo, no se gastó efectivo, por lo que nace una obligación formal con un acreedor externo (Pasivo) en la cuenta de Cuentas por Pagar de $500. Ambos lados de la ecuación aumentan en simultáneo, de manera que el total del Activo sube a $2,500 y el Pasivo + Patrimonio a $2,500.",
+                details: ["Banco: $1,200.00", "Maquinaria: $800.00", "Inventario: $500.00 (100 camisetas)", "Cuentas por Pagar: $500.00", "Capital Social: $2,000.00", "Utilidad: $0.00"]
+            },
+            {
+                title: "4. Venta de Camisetas e Impacto Neto",
+                description: "El negocio realiza su primera transacción comercial: vende 30 de las camisetas estampadas por un total de $300 cobrados en efectivo, los cuales ingresan al Banco.",
+                activos: 2650, pasivos: 500, patrimonio: 2150,
+                analysis: "Esta venta tiene dos efectos sincronizados por la partida doble: 1) Ingresa dinero al Banco (Activo aumenta +$300) y se genera una Utilidad Bruta en el Patrimonio. 2) Se entregan 30 camisetas del Inventario, lo cual disminuye este Activo en -$150 (30 unidades a su costo de $5.00 c/u). Esto representa el Costo de Ventas, que reduce el Patrimonio. El neto final de la transacción genera una utilidad líquida de $150.00 (+$300 de venta - $150 de costo) que eleva el Patrimonio final a $2,150.00.",
+                details: ["Banco: $1,500.00", "Maquinaria: $800.00", "Inventario: $350.00 (70 camisetas)", "Cuentas por Pagar: $500.00", "Capital Social: $2,000.00", "Utilidad del Mes: $150.00"]
+            }
+        ];
+
+        // Control de Vistas / Pestañas
+        function showSection(sectionId) {
+            // Escondemos todas las secciones
+            document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+            // Mostramos la sección seleccionada
+            document.getElementById('section-' + sectionId).classList.remove('hidden');
+            
+            // Actualizamos estilos de la barra de navegación para escritorio
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase().includes(sectionId.substring(0,4))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Sincronizamos los selectores para móviles
+            const selectEl = document.querySelector('nav select');
+            if(selectEl) {
+                selectEl.value = sectionId;
+            }
+            
+            // Reiniciamos gráficos si volvemos a las vistas visuales
+            if(sectionId === 'resumen' || sectionId === 'analisis') {
+                initCharts();
+            }
+        }
+
+        // Navegación del Simulador Paso a Paso
+        function updateStep() {
+            const step = steps[currentStep];
+            document.getElementById('step-number').innerText = `Paso ${currentStep} de 4`;
+            document.getElementById('step-title').innerText = step.title;
+            document.getElementById('sim-activos').innerText = `$${step.activos.toLocaleString('es-ES', {minimumFractionDigits: 2})}`;
+            document.getElementById('sim-pasivos').innerText = `$${step.pasivos.toLocaleString('es-ES', {minimumFractionDigits: 2})}`;
+            document.getElementById('sim-patrimonio').innerText = `$${step.patrimonio.toLocaleString('es-ES', {minimumFractionDigits: 2})}`;
+            document.getElementById('step-description').innerText = step.description;
+            document.getElementById('sim-analysis').innerText = step.analysis;
+            
+            // Desglose de cuentas individuales en la simulación
+            const detailsList = document.getElementById('sim-details');
+            detailsList.innerHTML = '';
+            step.details.forEach(d => {
+                const parts = d.split(':');
+                const li = document.createElement('li');
+                li.className = "flex justify-between border-b border-stone-100 py-1.5";
+                li.innerHTML = `<span class="text-stone-700 font-medium">${parts[0]}</span><span class="font-mono text-stone-900 font-bold">${parts[1]}</span>`;
+                detailsList.appendChild(li);
+            });
+        }
+
+        function nextStep() {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                updateStep();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateStep();
+            }
+        }
+
+        // Control de los Gráficos de Chart.js
+        let chartActivos, chartMargen;
+
+        function initCharts() {
+            // Destruimos gráficos anteriores si ya existían para evitar parpadeos
+            if (chartActivos) chartActivos.destroy();
+            if (chartMargen) chartMargen.destroy();
+
+            // Gráfica de Donut: Distribución de Activos
+            const ctxA = document.getElementById('chartActivos')?.getContext('2d');
+            if (ctxA) {
+                chartActivos = new Chart(ctxA, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Banco (Fondo Disponible)', 'Maquinaria (Estampadora)', 'Inventario (Camisetas en stock)'],
+                        datasets: [{
+                            data: [1500, 800, 350],
+                            backgroundColor: ['#059669', '#d97706', '#44403c'],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    boxWidth: 12,
+                                    font: { size: 11, family: 'Inter' },
+                                    color: '#44403c'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfica de Barras: Estructura de Margen y Precios
+            const ctxM = document.getElementById('chartMargen')?.getContext('2d');
+            if (ctxM) {
+                chartMargen = new Chart(ctxM, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Precio Costo Unitario', 'Precio de Venta Unitario', 'Utilidad Ganada por Unidad'],
+                        datasets: [{
+                            data: [5, 10, 5],
+                            backgroundColor: ['#f43f5e', '#10b981', '#3b82f6'],
+                            borderRadius: 8,
+                            maxBarThickness: 50
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 12,
+                                ticks: {
+                                    font: { size: 10 },
+                                    callback: function(value) { return '$' + value + '.00'; }
+                                }
+                            },
+                            x: {
+                                ticks: { font: { size: 11 } }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Inicialización tras cargar la ventana
+        window.onload = () => {
+            initCharts();
+            updateStep();
+        };
+    </script>
+</body>
+</html>
